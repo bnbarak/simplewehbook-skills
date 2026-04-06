@@ -1,6 +1,6 @@
 # simplehook Skills
 
-Claude Code skills for [simplehook](https://simplehook.dev) — stable webhook URLs for localhost.
+Claude Code skill for [simplehook](https://simplehook.dev) — stable webhook URLs for localhost and AI agents.
 
 ## Installation
 
@@ -9,37 +9,43 @@ Claude Code skills for [simplehook](https://simplehook.dev) — stable webhook U
 claude skills add bnbarak/simplewehbook-skills
 ```
 
-## Skills
+## What's Included
 
-### `simplehook` — Webhook API reference
+### `simplehook` — API reference for humans and AI agents
 
-Teaches Claude Code how to interact with the simplehook API:
+Teaches Claude Code how to integrate with simplehook:
 
-- **For Humans**: SDK integration with Express, Flask, FastAPI, etc.
-- **For AI Agents**: Pull API — instant, long-poll, SSE stream
-- Queue status, cursor management, listener isolation
-- Authentication, rate limits, error handling
+**For Humans (SDK):**
+- One-line SDK integration for Express, Fastify, Hono, Flask, Django, FastAPI
+- WebSocket delivery, automatic retries, event replay
+- Listener routing — multiple SDKs on the same project
 
-### `simplehook-test` — Testing patterns
+**For AI Agents (Pull API):**
+- `GET /api/agent/pull` — instant, long-poll, or SSE stream
+- `GET /api/agent/status` — queue health, cursor positions, connected listeners
+- Cursor management, path filtering, listener isolation
+- Python and Node.js agent loop examples
 
-How to test simplehook integrations:
-
-- Unit tests (Rust `cargo test`)
-- Integration tests (Node.js `node --test` against real DB + server)
-- E2E tests (CLI/API chain)
+**Reference:**
+- All API endpoints with request/response formats
+- Authentication (Bearer token)
+- Rate limits, conflict handling, event TTL
 
 ## Usage
 
-Once installed, Claude Code automatically loads these skills when you work with simplehook endpoints or code. You can also reference them directly:
+Once installed, Claude Code automatically loads the skill when you work with simplehook code. Ask things like:
 
 ```
 > How do I pull webhook events for my AI agent?
+> Set up a long-poll for Stripe checkout events
 > What's the response format for /api/agent/pull?
-> How do I set up a long-poll for Stripe events?
+> Add simplehook to my Express app
+> How do I use listeners to route events?
 ```
 
 ## Links
 
 - [simplehook](https://simplehook.dev)
 - [Docs](https://simplehook.dev/docs)
-- [GitHub](https://github.com/bnbarak/antiwebhook)
+- [Dashboard](https://simplehook.dev/dashboard)
+- [Source](https://github.com/bnbarak/antiwebhook)
